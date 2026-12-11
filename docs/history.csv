@@ -476,3 +476,12 @@ timestamp,region,type,level,percent
 2026-12-10T08:47:07+00:00,national,AB+,Good,
 2026-12-10T08:47:07+00:00,national,AB-,Good,
 2026-12-10T08:47:07+00:00,national,Plasma,Need more,96.25%
+2026-12-11T10:06:22+00:00,national,O+,Ok,
+2026-12-11T10:06:22+00:00,national,O-,Low,
+2026-12-11T10:06:22+00:00,national,A+,Ok,
+2026-12-11T10:06:22+00:00,national,A-,Need more,
+2026-12-11T10:06:22+00:00,national,B+,Good,
+2026-12-11T10:06:22+00:00,national,B-,Good,
+2026-12-11T10:06:22+00:00,national,AB+,Good,
+2026-12-11T10:06:22+00:00,national,AB-,Good,
+2026-12-11T10:06:22+00:00,national,Plasma,Need more,96.13%
