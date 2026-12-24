@@ -8,15 +8,12 @@ from datetime import datetime, timezone
 BASE = "https://www.lifeblood.com.au/donors/blood-plasma-platelets/blood-supply-levels"
 OUT = "docs/history.csv"
 
-session = requests.Session()
-session.headers["User-Agent"] = "Mozilla/5.0 (X11; Linux x86_64; rv:155.0) Gecko/20100101 Firefox/155.0"
-session.get(BASE, timeout=30).raise_for_status() # get la cookie
-
 def fetch_html(region):
-    r = session.post(
+    r = requests.post(
         BASE,
         params={"ajax_form": 1, "_wrapper_format": "drupal_ajax"},
         headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
             "X-Requested-With": "XMLHttpRequest",
             "Accept": "application/json",
             "Origin": "https://www.lifeblood.com.au",
