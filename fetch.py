@@ -1,15 +1,17 @@
 import os
 import re
 import csv
-import requests
+import httpx
 from bs4 import BeautifulSoup
 from datetime import datetime, timezone
 
 BASE = "https://www.lifeblood.com.au/donors/blood-plasma-platelets/blood-supply-levels"
 OUT = "docs/history.csv"
 
+client = httpx.Client(http2=True, timeout=30)
+
 def fetch_html(region):
-    r = requests.post(
+    r = client.post(
         BASE,
         params={"ajax_form": 1, "_wrapper_format": "drupal_ajax"},
         headers={
@@ -25,7 +27,6 @@ def fetch_html(region):
             "_triggering_element_name": "lb_region_select",
             "_drupal_ajax": 1,
         },
-        timeout=30,
     )
     r.raise_for_status()
     return "".join(
